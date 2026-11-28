@@ -1,0 +1,27 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: latent-convergence
+  annotations:
+    scenarios.ai.sap.com/name: "Latent Structure Convergence"
+    scenarios.ai.sap.com/description: "Train hidden CLI structure and condition the pretrained Qwen generator."
+    executables.ai.sap.com/name: "Bounded Latent Convergence"
+    executables.ai.sap.com/description: "Measure fit, structure accuracy, free parameter generation, and heldout commands."
+  labels:
+    scenarios.ai.sap.com/id: latent-convergence
+    ai.sap.com/version: "1.0"
+spec:
+  activeDeadlineSeconds: 2100
+  entrypoint: training-pipeline
+  templates:
+    - name: training-pipeline
+      steps:
+        - - name: train
+            template: run-training
+    - name: run-training
+      metadata:
+        labels:
+          ai.sap.com/resourcePlan: infer.m
+      container:
+        image: "docker.io/licheng5625/aicore-training-smoke@sha256:56b269c120e6df5514ddaf411cb145b7fc3305546307c87f38facfc1f15f2a47"
+        command: ["python", "/app/run_latent_cloud.py"]

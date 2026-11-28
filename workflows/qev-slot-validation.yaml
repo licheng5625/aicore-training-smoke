@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: qev-slot-validation
+  annotations:
+    scenarios.ai.sap.com/name: "Qev Adaptive Slot Validation"
+    scenarios.ai.sap.com/description: "Bounded CUDA copying and structural proposal experiments."
+    executables.ai.sap.com/name: "Qev CUDA Architecture Probe"
+    executables.ai.sap.com/description: "Compare parallel, serial, and reward-routed decoding with explicit budgets."
+  labels:
+    scenarios.ai.sap.com/id: qev-slot-validation
+    ai.sap.com/version: "1.0"
+spec:
+  activeDeadlineSeconds: 3600
+  entrypoint: training-pipeline
+  templates:
+    - name: training-pipeline
+      steps:
+        - - name: train
+            template: train-model
+    - name: train-model
+      metadata:
+        labels:
+          ai.sap.com/resourcePlan: infer.m
+      container:
+        image: "docker.io/licheng5625/aicore-training-smoke@sha256:c353730e7c6e72a27197ca7a51c8acec9e16e36d0ea240873e0905be583aa7e7"
+        imagePullPolicy: Always
+        command: ["python", "/app/run_cloud.py"]

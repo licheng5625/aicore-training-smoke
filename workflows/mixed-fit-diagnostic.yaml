@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: mixed-fit-diagnostic
+  annotations:
+    scenarios.ai.sap.com/name: "Mixed Corpus Latent Experiment"
+    scenarios.ai.sap.com/description: "Validate bounded transport and train latent shell fragments on the existing mixed corpus."
+    executables.ai.sap.com/name: "mixed-fit-diagnostic"
+    executables.ai.sap.com/description: "Frozen Qwen backbone with a learned latent planner and explicit fit gate."
+  labels:
+    scenarios.ai.sap.com/id: mixed-fit-diagnostic
+    ai.sap.com/version: "1.0"
+spec:
+  activeDeadlineSeconds: 1500
+  entrypoint: pipeline
+  templates:
+    - name: pipeline
+      steps:
+        - - name: run
+            template: experiment
+    - name: experiment
+      metadata:
+        labels:
+          ai.sap.com/resourcePlan: infer.m
+      container:
+        image: "docker.io/licheng5625/aicore-training-smoke@sha256:f4d008f5df6b418bca0dd6d567fb55bb3ab468ac1626bc28a010875878647f67"
+        command: ["python", "/app/run_diagnostic.py"]
+        args: ["--steps", "1400"]

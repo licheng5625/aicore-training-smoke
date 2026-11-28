@@ -1,0 +1,34 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: qev-profile-validation
+  annotations:
+    scenarios.ai.sap.com/name: "Reusable Qev Architecture Probes"
+    scenarios.ai.sap.com/description: "Reuse pinned dependencies and models for bounded experiment profiles."
+    executables.ai.sap.com/name: "Qev Profile Runner"
+    executables.ai.sap.com/description: "Run the suite, adaptive generation, or structural proposal profile."
+  labels:
+    scenarios.ai.sap.com/id: qev-profile-validation
+    ai.sap.com/version: "1.0"
+spec:
+  activeDeadlineSeconds: 3600
+  entrypoint: profile-pipeline
+  arguments:
+    parameters:
+      - name: profile
+        value: adaptive
+      - name: budget
+        value: "900"
+  templates:
+    - name: profile-pipeline
+      steps:
+        - - name: probe
+            template: run-profile
+    - name: run-profile
+      metadata:
+        labels:
+          ai.sap.com/resourcePlan: infer.m
+      container:
+        image: "docker.io/licheng5625/aicore-training-smoke@sha256:e4f8b3e150eee3b0297cb59c09975d5a1c24bd631bf6afcf80c1a67c2ebaf796"
+        command: ["python", "/app/run_profile.py"]
+        args: ["--profile", "{{workflow.parameters.profile}}", "--budget", "{{workflow.parameters.budget}}"]

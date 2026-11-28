@@ -1,0 +1,27 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: structure-control-validation
+  annotations:
+    scenarios.ai.sap.com/name: "Command Classification and Structure Controls"
+    scenarios.ai.sap.com/description: "Compare command classification, full structure prediction, and candidate document encoding on a fixed slice."
+    executables.ai.sap.com/name: "structure-control-validation"
+    executables.ai.sap.com/description: "Five bounded control arms with frozen Qwen features and independent held-out metrics."
+  labels:
+    scenarios.ai.sap.com/id: structure-control-validation
+    ai.sap.com/version: "1.0"
+spec:
+  activeDeadlineSeconds: 2400
+  entrypoint: pipeline
+  templates:
+    - name: pipeline
+      steps:
+        - - name: run
+            template: experiment
+    - name: experiment
+      metadata:
+        labels:
+          ai.sap.com/resourcePlan: infer.m
+      container:
+        image: "docker.io/licheng5625/aicore-training-smoke@sha256:3aae69c77b12493c6dac440b800dbb1197be21bd31f410d56aefbd47b0be1755"
+        command: ["python", "/app/run_controls_cloud.py"]

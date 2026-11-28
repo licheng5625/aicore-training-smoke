@@ -1,0 +1,27 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: aicore-training-smoke
+  annotations:
+    scenarios.ai.sap.com/name: "PyTorch Training Smoke Test"
+    scenarios.ai.sap.com/description: "Verify remote CPU PyTorch training without artifact storage."
+    executables.ai.sap.com/name: "PyTorch Linear Regression Smoke Test"
+    executables.ai.sap.com/description: "Train, validate loss reduction, and verify model save and reload."
+  labels:
+    scenarios.ai.sap.com/id: aicore-training-smoke
+    ai.sap.com/version: "1.0"
+spec:
+${image_pull_secrets}  entrypoint: training-pipeline
+  templates:
+    - name: training-pipeline
+      steps:
+        - - name: train
+            template: train-model
+    - name: train-model
+      metadata:
+        labels:
+          ai.sap.com/resourcePlan: starter
+      container:
+        image: ${image}
+        imagePullPolicy: Always
+        command: ["python", "/app/train.py"]

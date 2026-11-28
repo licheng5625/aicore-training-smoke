@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.pt
+.venv/
+.env
+.env.*
+credentials*.json
+service-key*.json
+evidence/
+results/
+rendered/

@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: mixed-latent-training
+  annotations:
+    scenarios.ai.sap.com/name: "Mixed Corpus Latent Experiment"
+    scenarios.ai.sap.com/description: "Validate bounded transport and train latent shell fragments on the existing mixed corpus."
+    executables.ai.sap.com/name: "mixed-latent-training"
+    executables.ai.sap.com/description: "Frozen Qwen backbone with a learned latent planner and explicit fit gate."
+  labels:
+    scenarios.ai.sap.com/id: mixed-latent-training
+    ai.sap.com/version: "1.0"
+spec:
+  activeDeadlineSeconds: 8100
+  entrypoint: pipeline
+  templates:
+    - name: pipeline
+      steps:
+        - - name: run
+            template: experiment
+    - name: experiment
+      metadata:
+        labels:
+          ai.sap.com/resourcePlan: infer.m
+      container:
+        image: "docker.io/licheng5625/aicore-training-smoke@sha256:b37cd5fb6c29424e1bb7c7a3b6b460d030d58d38aeb26e925259d67fa6b8a59d"
+        command: ["python", "/app/run_mixed_cloud.py"]
+        args: ["--mode", "train", "--budget", "7200"]

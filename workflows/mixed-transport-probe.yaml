@@ -21,7 +21,7 @@ spec:
     - name: experiment
       metadata:
         labels:
-          ai.sap.com/resourcePlan: starter
+          ai.sap.com/resourcePlan: infer.m
       container:
         image: "docker.io/licheng5625/aicore-training-smoke@sha256:b37cd5fb6c29424e1bb7c7a3b6b460d030d58d38aeb26e925259d67fa6b8a59d"
         command: ["python", "/app/run_mixed_cloud.py"]

@@ -1,0 +1,27 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: structure-four-layer-validation
+  annotations:
+    scenarios.ai.sap.com/name: "Four-Layer Structure Head Comparison"
+    scenarios.ai.sap.com/description: "Increase head depth from two to four layers under the fixed classification and candidate-representation protocol."
+    executables.ai.sap.com/name: "structure-four-layer-validation"
+    executables.ai.sap.com/description: "Five bounded arms with unchanged data, optimizer, and frozen Qwen features."
+  labels:
+    scenarios.ai.sap.com/id: structure-four-layer-validation
+    ai.sap.com/version: "1.0"
+spec:
+  activeDeadlineSeconds: 2400
+  entrypoint: pipeline
+  templates:
+    - name: pipeline
+      steps:
+        - - name: run
+            template: experiment
+    - name: experiment
+      metadata:
+        labels:
+          ai.sap.com/resourcePlan: infer.m
+      container:
+        image: "docker.io/licheng5625/aicore-training-smoke@sha256:0f8f02043efbf3478d7c7801882714156e89b642f9f11948a367662b72c9172e"
+        command: ["python", "/app/run_controls_cloud.py"]

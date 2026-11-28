@@ -1,0 +1,27 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: staged-fit-validation
+  annotations:
+    scenarios.ai.sap.com/name: "Staged Structure and Bridge Validation"
+    scenarios.ai.sap.com/description: "Train structure alone on a diverse fixed slice, then freeze it before soft-input bridge training."
+    executables.ai.sap.com/name: "staged-fit-validation"
+    executables.ai.sap.com/description: "Bounded staged experiment with independent held-out structure metrics and freeze verification."
+  labels:
+    scenarios.ai.sap.com/id: staged-fit-validation
+    ai.sap.com/version: "1.0"
+spec:
+  activeDeadlineSeconds: 2400
+  entrypoint: pipeline
+  templates:
+    - name: pipeline
+      steps:
+        - - name: run
+            template: experiment
+    - name: experiment
+      metadata:
+        labels:
+          ai.sap.com/resourcePlan: infer.m
+      container:
+        image: "docker.io/licheng5625/aicore-training-smoke@sha256:8db3ca121737fd4c031ae8c1a2013b3265e77ffd56fb2ba5034ad19786d3950c"
+        command: ["python", "/app/run_staged_cloud.py"]

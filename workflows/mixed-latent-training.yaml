@@ -23,6 +23,17 @@ spec:
         labels:
           ai.sap.com/resourcePlan: infer.m
       container:
-        image: "docker.io/licheng5625/aicore-training-smoke@sha256:e1b019dc91ab6504ae3509bbe8b70d9b90660f0702d92dfe0d31b570d122ad9f"
+        image: "docker.io/licheng5625/aicore-training-smoke@sha256:4ad1ed26150b1a768583194caf435066223d57bf3356501299c2520c033f6d64"
         command: ["python", "/app/run_mixed_cloud.py"]
         args: ["--mode", "train", "--budget", "7200"]
+        env:
+          - name: ARTIFACT_URL
+            valueFrom:
+              secretKeyRef:
+                name: mixed-latent-upload-20261128
+                key: ARTIFACT_URL
+          - name: ARTIFACT_TOKEN
+            valueFrom:
+              secretKeyRef:
+                name: mixed-latent-upload-20261128
+                key: ARTIFACT_TOKEN

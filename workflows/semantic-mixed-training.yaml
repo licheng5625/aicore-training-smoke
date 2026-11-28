@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: semantic-mixed-training
+  annotations:
+    scenarios.ai.sap.com/name: "Structured Shell Mixed Training"
+    scenarios.ai.sap.com/description: "Train the structured-shell planner on the existing 60/30/10 corpus after a complete-command fit gate."
+    executables.ai.sap.com/name: "semantic-mixed-training"
+    executables.ai.sap.com/description: "One bounded mixed-corpus epoch with held-out evaluation and independent report export."
+  labels:
+    scenarios.ai.sap.com/id: semantic-mixed-training
+    ai.sap.com/version: "1.0"
+spec:
+  activeDeadlineSeconds: 8100
+  entrypoint: pipeline
+  templates:
+    - name: pipeline
+      steps:
+        - - name: run
+            template: experiment
+    - name: experiment
+      metadata:
+        labels:
+          ai.sap.com/resourcePlan: infer.m
+      container:
+        image: "docker.io/licheng5625/aicore-training-smoke@sha256:c0625c49553729514c8a1583dbd3743d66f8253833dec7b995877fd1c5b5e4bd"
+        command: ["python", "/app/run_semantic_cloud.py"]
+        args: ["--budget", "7200"]

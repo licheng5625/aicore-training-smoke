@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: semantic-fit-validation
+  annotations:
+    scenarios.ai.sap.com/name: "Structured Shell Fit Validation"
+    scenarios.ai.sap.com/description: "Validate typed shell words, generated values and deterministic rendering on the fixed training slice."
+    executables.ai.sap.com/name: "semantic-fit-validation"
+    executables.ai.sap.com/description: "Frozen Qwen with a latent planner, renderer-added separators and a complete-command fit gate."
+  labels:
+    scenarios.ai.sap.com/id: semantic-fit-validation
+    ai.sap.com/version: "1.0"
+spec:
+  activeDeadlineSeconds: 1500
+  entrypoint: pipeline
+  templates:
+    - name: pipeline
+      steps:
+        - - name: run
+            template: experiment
+    - name: experiment
+      metadata:
+        labels:
+          ai.sap.com/resourcePlan: infer.m
+      container:
+        image: "docker.io/licheng5625/aicore-training-smoke@sha256:a8a17e8bfcb0ad74d8ee2300fd2bd938d7e3beaa6b1c49aa86e43b2ee3b10966"
+        command: ["python", "/app/run_diagnostic.py"]
+        args: ["--steps", "2400", "--representation", "semantic"]

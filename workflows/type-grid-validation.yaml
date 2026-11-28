@@ -1,0 +1,27 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: type-grid-validation
+  annotations:
+    scenarios.ai.sap.com/name: "Fixed Role Grid and Structure Supervision"
+    scenarios.ai.sap.com/description: "Compare direct structure selection, forty-position seven-role prediction, and joint auxiliary supervision."
+    executables.ai.sap.com/name: "type-grid-validation"
+    executables.ai.sap.com/description: "Three bounded arms with frozen Qwen features and identical initialization."
+  labels:
+    scenarios.ai.sap.com/id: type-grid-validation
+    ai.sap.com/version: "1.0"
+spec:
+  activeDeadlineSeconds: 2400
+  entrypoint: pipeline
+  templates:
+    - name: pipeline
+      steps:
+        - - name: run
+            template: experiment
+    - name: experiment
+      metadata:
+        labels:
+          ai.sap.com/resourcePlan: infer.m
+      container:
+        image: "docker.io/licheng5625/aicore-training-smoke@sha256:d9a943c8a279c4a090e12cce4f8f39961f2b28f9fd9d0ca69814c3dcd1f076f1"
+        command: ["python", "/app/run_type_grid_cloud.py"]

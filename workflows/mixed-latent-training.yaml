@@ -23,7 +23,7 @@ spec:
         labels:
           ai.sap.com/resourcePlan: infer.m
       container:
-        image: "docker.io/licheng5625/aicore-training-smoke@sha256:4ad1ed26150b1a768583194caf435066223d57bf3356501299c2520c033f6d64"
+        image: "docker.io/licheng5625/aicore-training-smoke@sha256:8d12035d6a1236ad8c349283056f13b945671a6a15ba4cd248878ad3f16ae986"
         command: ["python", "/app/run_mixed_cloud.py"]
         args: ["--mode", "train", "--budget", "7200"]
         env:

@@ -1,0 +1,27 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: template-overfit-control
+  annotations:
+    scenarios.ai.sap.com/name: "Template Overfitting Control"
+    scenarios.ai.sap.com/description: "Compare LoRA dropout with development-only early stopping while retaining the parallel role-grid architecture."
+    executables.ai.sap.com/name: "template-overfit-control"
+    executables.ai.sap.com/description: "A CUDA diagnostic and two bounded dropout arms with per-epoch curves, selected checkpoint reload, and final holdout evaluation."
+  labels:
+    scenarios.ai.sap.com/id: template-overfit-control
+    ai.sap.com/version: "1.0"
+spec:
+  activeDeadlineSeconds: 12000
+  entrypoint: pipeline
+  templates:
+    - name: pipeline
+      steps:
+        - - name: run
+            template: experiment
+    - name: experiment
+      metadata:
+        labels:
+          ai.sap.com/resourcePlan: infer.m
+      container:
+        image: "docker.io/licheng5625/aicore-training-smoke@sha256:9e0d886d7ccf36d41425ba0af529fabefbc044cc451088e60c23af70fbbc9c94"
+        command: ["python", "/app/run_cloud.py"]

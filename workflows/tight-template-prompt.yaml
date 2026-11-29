@@ -1,0 +1,27 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: tight-template-prompt
+  annotations:
+    scenarios.ai.sap.com/name: "Strict Prompt Template Comparison"
+    scenarios.ai.sap.com/description: "Compare short and strict prompts for a parallel role grid with matched canonical labels and training examples."
+    executables.ai.sap.com/name: "tight-template-prompt"
+    executables.ai.sap.com/description: "A CUDA diagnostic followed by two fixed six-epoch grid arms; reports use authenticated AI Core logs."
+  labels:
+    scenarios.ai.sap.com/id: tight-template-prompt
+    ai.sap.com/version: "1.0"
+spec:
+  activeDeadlineSeconds: 12000
+  entrypoint: pipeline
+  templates:
+    - name: pipeline
+      steps:
+        - - name: run
+            template: experiment
+    - name: experiment
+      metadata:
+        labels:
+          ai.sap.com/resourcePlan: infer.m
+      container:
+        image: "docker.io/licheng5625/aicore-training-smoke@sha256:5b8dc4edfd1a3615b68128dbc643fc8ad052bc247bb713a367548beeb03c4a21"
+        command: ["python", "/app/run_cloud.py"]

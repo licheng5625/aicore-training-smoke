@@ -6,7 +6,7 @@ metadata:
     scenarios.ai.sap.com/name: "Parallel and Autoregressive Template Comparison"
     scenarios.ai.sap.com/description: "Compare a forty-position role grid with original LM-head decoding using identical Qwen LoRA initialization and training examples."
     executables.ai.sap.com/name: "template-output-comparison"
-    executables.ai.sap.com/description: "Two fixed six-epoch CUDA arms with disjoint evaluation groups and authenticated checkpoint retrieval."
+    executables.ai.sap.com/description: "Two fixed six-epoch CUDA arms with disjoint evaluation groups and reports retrieved through authenticated AI Core logs."
   labels:
     scenarios.ai.sap.com/id: template-output-comparison
     ai.sap.com/version: "1.0"
@@ -23,16 +23,5 @@ spec:
         labels:
           ai.sap.com/resourcePlan: infer.m
       container:
-        image: "docker.io/licheng5625/aicore-training-smoke@sha256:b6b94475d2b271e4c6c729994843bba79a9d86fe2b7f2f802247e20a2c4d3316"
+        image: "docker.io/licheng5625/aicore-training-smoke@sha256:1c7dd9b88794e309248849f22ffcefc61859c092df849c3f221a17f40e5b4687"
         command: ["python", "/app/run_comparison.py"]
-        env:
-          - name: ARTIFACT_URL
-            valueFrom:
-              secretKeyRef:
-                name: template-comparison-upload-20261129
-                key: ARTIFACT_URL
-          - name: ARTIFACT_TOKEN
-            valueFrom:
-              secretKeyRef:
-                name: template-comparison-upload-20261129
-                key: ARTIFACT_TOKEN

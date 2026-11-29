@@ -1,0 +1,38 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: template-output-comparison
+  annotations:
+    scenarios.ai.sap.com/name: "Parallel and Autoregressive Template Comparison"
+    scenarios.ai.sap.com/description: "Compare a forty-position role grid with original LM-head decoding using identical Qwen LoRA initialization and training examples."
+    executables.ai.sap.com/name: "template-output-comparison"
+    executables.ai.sap.com/description: "Two fixed six-epoch CUDA arms with disjoint evaluation groups and authenticated checkpoint retrieval."
+  labels:
+    scenarios.ai.sap.com/id: template-output-comparison
+    ai.sap.com/version: "1.0"
+spec:
+  activeDeadlineSeconds: 12000
+  entrypoint: pipeline
+  templates:
+    - name: pipeline
+      steps:
+        - - name: run
+            template: experiment
+    - name: experiment
+      metadata:
+        labels:
+          ai.sap.com/resourcePlan: infer.m
+      container:
+        image: "docker.io/licheng5625/aicore-training-smoke@sha256:83c2ba680dc995b6a46837bf15e0563b7e0b408aa3f914f40100449df53bf774"
+        command: ["python", "/app/run_comparison.py"]
+        env:
+          - name: ARTIFACT_URL
+            valueFrom:
+              secretKeyRef:
+                name: template-comparison-upload-20261129
+                key: ARTIFACT_URL
+          - name: ARTIFACT_TOKEN
+            valueFrom:
+              secretKeyRef:
+                name: template-comparison-upload-20261129
+                key: ARTIFACT_TOKEN

@@ -23,7 +23,7 @@ spec:
         labels:
           ai.sap.com/resourcePlan: infer.m
       container:
-        image: "docker.io/licheng5625/aicore-training-smoke@sha256:83c2ba680dc995b6a46837bf15e0563b7e0b408aa3f914f40100449df53bf774"
+        image: "docker.io/licheng5625/aicore-training-smoke@sha256:b6b94475d2b271e4c6c729994843bba79a9d86fe2b7f2f802247e20a2c4d3316"
         command: ["python", "/app/run_comparison.py"]
         env:
           - name: ARTIFACT_URL
